@@ -5,106 +5,149 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kuis Interaktif - EduArsip</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
     <style>
-        #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 100; bottom: 30px; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.5s, bottom 0.5s; font-weight: bold; }
+        /* Mengaplikasikan Font Poppins ke seluruh halaman */
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Animasi Background Gradien Mengalir */
+        .bg-animated-gradient {
+            background: linear-gradient(-45deg, #1e1b4b, #4c1d95, #1e3a8a, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek Kaca (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Notifikasi Toast */
+        #toast { visibility: hidden; min-width: 250px; text-align: center; border-radius: 12px; padding: 16px; position: fixed; z-index: 100; bottom: 30px; left: 50%; transform: translateX(-50%); opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); font-weight: 800; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
         #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
         
-        /* Animasi berkedip cepat saat waktu mau habis */
-        @keyframes pulse-fast {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-        .animate-pulse-fast { animation: pulse-fast 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        /* Animasi kedip untuk timer */
+        @keyframes pulse-fast { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.05); } }
+        .animate-pulse-fast { animation: pulse-fast 0.5s ease-in-out infinite; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body class="bg-animated-gradient text-gray-100 min-h-screen flex flex-col overflow-x-hidden">
+
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-[100px] opacity-40 pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-[100px] opacity-40 pointer-events-none"></div>
 
     <div id="toast">Notifikasi</div>
 
-    <nav class="bg-blue-700 text-white shadow-md sticky top-0 z-50">
+    <nav class="glass-panel sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="index.html" class="flex-shrink-0 font-bold text-2xl tracking-wide">📚 EduArsip</a>
-                <div class="hidden md:flex space-x-4">
-                    <a href="index.html" class="hover:bg-blue-600 px-3 py-2 rounded-md font-medium transition">Materi</a>
-                    <a href="video.html" class="hover:bg-blue-600 px-3 py-2 rounded-md font-medium transition">Video</a>
-                    <a href="simulasi.html" class="hover:bg-blue-600 px-3 py-2 rounded-md font-medium transition">Simulasi</a>
-                    <a href="kuis.html" class="bg-pink-600 px-4 py-2 rounded-md font-bold transition shadow-sm border border-white">Main Kuis!</a>
+            <div class="flex justify-between h-20 items-center">
+                <a href="materi.html" class="flex-shrink-0 font-black text-2xl md:text-3xl tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400 drop-shadow-lg">
+                    📚 EduArsip
+                </a>
+                <div class="hidden md:flex space-x-2 items-center">
+                    <a href="materi.html" class="hover:bg-white/10 px-4 py-2 rounded-xl font-semibold transition-all">Materi</a>
+                    <a href="video.html" class="hover:bg-white/10 px-4 py-2 rounded-xl font-semibold transition-all">Video</a>
+                    <a href="simulasi.html" class="hover:bg-white/10 px-4 py-2 rounded-xl font-semibold transition-all">Simulasi</a>
+                    <a href="kuis.html" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2.5 rounded-xl font-bold shadow-[0_0_15px_rgba(236,72,153,0.5)] border border-pink-400/50 hover:scale-105 transition-transform ml-2">Main Kuis!</a>
                 </div>
                 <div class="md:hidden flex items-center">
-                    <button onclick="toggleMobileMenu()" class="text-white hover:text-gray-200 focus:outline-none">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    <button onclick="toggleMobileMenu()" class="text-white hover:text-pink-400 transition focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                     </button>
                 </div>
             </div>
         </div>
-        <div id="mobileMenu" class="hidden md:hidden bg-blue-800 pb-3 shadow-inner">
-            <a href="index.html" class="block w-full text-left px-4 py-3 hover:bg-blue-600 transition border-b border-blue-700">Materi Pengantar</a>
-            <a href="video.html" class="block w-full text-left px-4 py-3 hover:bg-blue-600 transition border-b border-blue-700">Video Arsip</a>
-            <a href="simulasi.html" class="block w-full text-left px-4 py-3 hover:bg-blue-600 transition border-b border-blue-700">Simulasi Praktik</a>
-            <a href="kuis.html" class="block w-full text-left px-4 py-3 bg-pink-600 font-bold transition border border-white text-white">Main Kuis!</a>
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-white/10 pb-4 px-4 pt-2">
+            <a href="materi.html" class="block w-full text-left px-4 py-3 hover:bg-white/10 rounded-xl transition font-semibold">Materi Pengantar</a>
+            <a href="video.html" class="block w-full text-left px-4 py-3 hover:bg-white/10 rounded-xl transition font-semibold">Video Arsip</a>
+            <a href="simulasi.html" class="block w-full text-left px-4 py-3 hover:bg-white/10 rounded-xl transition font-semibold">Simulasi Praktik</a>
+            <a href="kuis.html" class="block w-full text-center mt-2 px-4 py-3 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl font-bold shadow-lg">Main Kuis!</a>
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-12 flex justify-center items-center min-h-[80vh]">
+    <main class="flex-grow flex justify-center items-center px-4 py-10 z-10 relative">
         
-        <div class="w-full max-w-2xl bg-white p-8 md:p-12 rounded-2xl shadow-2xl text-center border-t-8 border-pink-500" id="start-area">
-            <div class="text-6xl md:text-8xl mb-6">🎯</div>
-            <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Uji Pengetahuanmu!</h2>
-            <p class="text-gray-600 mb-8 text-lg">Kamu akan diberikan beberapa pertanyaan pilihan ganda. Jawablah dengan cepat dan tepat, karena <strong>setiap soal hanya memiliki waktu 15 detik!</strong></p>
-            <button onclick="startQuiz()" class="bg-pink-500 text-white px-10 py-4 rounded-xl font-bold text-xl md:text-2xl shadow-[0_6px_0_0_#be185d] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#be185d] active:shadow-[0_0px_0_0_#be185d] active:translate-y-2 transition-all w-full md:w-auto">
-                MULAI KUIS SEKARANG
+        <div class="w-full max-w-2xl glass-panel p-8 md:p-14 rounded-[2rem] text-center" id="start-area">
+            <div class="text-7xl md:text-8xl mb-6 drop-shadow-2xl animate-bounce">🚀</div>
+            <h2 class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400">Siap Menguji Dirimu?</h2>
+            <p class="text-gray-300 mb-10 text-base md:text-lg font-medium leading-relaxed">Setiap soal hanya memiliki waktu <span class="text-pink-400 font-bold">15 detik</span>. Jawab dengan cepat untuk mendapatkan bonus poin tertinggi!</p>
+            
+            <button onclick="startQuiz()" class="group relative bg-gradient-to-b from-pink-400 to-pink-600 text-white px-10 py-5 rounded-2xl font-black text-xl md:text-2xl shadow-[0_8px_0_0_#9d174d,0_15px_20px_rgba(0,0,0,0.4)] hover:-translate-y-1 hover:shadow-[0_10px_0_0_#9d174d,0_20px_25px_rgba(236,72,153,0.5)] active:shadow-[0_0px_0_0_#9d174d,0_0px_0px_rgba(0,0,0,0)] active:translate-y-2 transition-all w-full md:w-auto">
+                <span class="absolute inset-0 w-full h-full rounded-2xl bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
+                MULAI SEKARANG
             </button>
         </div>
 
-        <div class="w-full max-w-4xl bg-[#2D1B69] p-5 md:p-8 rounded-2xl shadow-2xl relative overflow-hidden hidden" id="quiz-area">
-            <div class="absolute top-0 left-0 w-full h-2 bg-gray-800">
-                <div id="progress-bar" class="h-full bg-pink-500 transition-all duration-500 shadow-[0_0_10px_#ec4899]" style="width: 0%;"></div>
+        <div class="w-full max-w-4xl glass-panel p-5 md:p-10 rounded-[2rem] relative overflow-hidden hidden" id="quiz-area">
+            <div class="absolute top-0 left-0 w-full h-2 bg-white/10">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-purple-500 transition-all duration-500 shadow-[0_0_15px_#ec4899]" style="width: 0%;"></div>
             </div>
             
-            <div class="flex justify-between items-center mb-6 md:mb-8 text-white mt-2 text-xs md:text-base">
-                <div class="bg-black/40 px-3 py-2 rounded-lg font-bold border border-white/10">
-                    <span class="text-pink-400" id="current-question-num">1</span> / <span id="total-question-num">10</span>
+            <div class="flex justify-between items-center mb-6 md:mb-10 mt-2">
+                <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl font-bold border border-white/20 shadow-inner">
+                    <span class="text-pink-400 text-lg" id="current-question-num">1</span> <span class="text-gray-400">/</span> <span id="total-question-num">10</span>
                 </div>
                 
-                <div id="timer-box" class="bg-indigo-600/80 px-4 py-2 rounded-lg font-black border border-white/20 text-lg md:text-xl shadow-lg transition-colors duration-300">
-                    ⏳ <span id="timer-display">15</span>s
+                <div id="timer-box" class="bg-gradient-to-b from-indigo-500 to-purple-600 px-6 py-2 rounded-full font-black border border-white/30 text-xl md:text-2xl shadow-[0_0_20px_rgba(99,102,241,0.5)] transition-all duration-300 transform">
+                    ⏳ <span id="timer-display">15</span>
                 </div>
 
-                <div class="bg-black/40 px-3 py-2 rounded-lg font-bold border border-white/10 flex items-center gap-1 md:gap-2">
-                    Skor: <span id="score" class="text-yellow-400 text-lg md:text-2xl font-black">0</span>
+                <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl font-bold border border-white/20 shadow-inner flex items-center gap-2">
+                    <span class="hidden md:inline text-gray-300">Skor:</span>
+                    <span id="score" class="text-yellow-400 text-xl md:text-3xl font-black drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]">0</span>
                 </div>
             </div>
             
-            <div class="bg-white/10 p-6 md:p-8 rounded-xl backdrop-blur-sm mb-6 md:mb-8 shadow-inner border border-white/20 min-h-[100px] flex items-center justify-center">
-                <h3 id="question-text" class="text-lg md:text-2xl font-bold text-center text-white leading-snug">Memuat Pertanyaan...</h3>
+            <div class="bg-white/5 backdrop-blur-xl p-6 md:p-10 rounded-2xl mb-8 shadow-inner border border-white/10 min-h-[120px] flex items-center justify-center">
+                <h3 id="question-text" class="text-xl md:text-3xl font-bold text-center text-white leading-tight">Memuat Pertanyaan...</h3>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
-                <button id="btn-0" onclick="checkAnswer(0)" class="quiz-btn relative overflow-hidden bg-red-500 hover:bg-red-400 text-white p-4 md:p-6 rounded-xl flex items-center justify-center text-base md:text-xl font-bold shadow-[0_6px_0_0_#991b1b] md:shadow-[0_8px_0_0_#991b1b] active:translate-y-2 transition-all min-h-[80px]">Pilihan A</button>
-                <button id="btn-1" onclick="checkAnswer(1)" class="quiz-btn relative overflow-hidden bg-blue-500 hover:bg-blue-400 text-white p-4 md:p-6 rounded-xl flex items-center justify-center text-base md:text-xl font-bold shadow-[0_6px_0_0_#1e3a8a] md:shadow-[0_8px_0_0_#1e3a8a] active:translate-y-2 transition-all min-h-[80px]">Pilihan B</button>
-                <button id="btn-2" onclick="checkAnswer(2)" class="quiz-btn relative overflow-hidden bg-yellow-400 hover:bg-yellow-300 text-gray-900 p-4 md:p-6 rounded-xl flex items-center justify-center text-base md:text-xl font-bold shadow-[0_6px_0_0_#a16207] md:shadow-[0_8px_0_0_#a16207] active:translate-y-2 transition-all min-h-[80px]">Pilihan C</button>
-                <button id="btn-3" onclick="checkAnswer(3)" class="quiz-btn relative overflow-hidden bg-emerald-500 hover:bg-emerald-400 text-white p-4 md:p-6 rounded-xl flex items-center justify-center text-base md:text-xl font-bold shadow-[0_6px_0_0_#065f46] md:shadow-[0_8px_0_0_#065f46] active:translate-y-2 transition-all min-h-[80px]">Pilihan D</button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <button id="btn-0" onclick="checkAnswer(0)" class="quiz-btn group relative overflow-hidden bg-gradient-to-br from-rose-500 to-red-600 text-white p-5 md:p-6 rounded-2xl flex items-center justify-center text-lg md:text-2xl font-bold shadow-[0_8px_0_0_#9f1239,0_10px_15px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:shadow-[0_10px_0_0_#9f1239,0_15px_20px_rgba(225,29,72,0.4)] active:translate-y-2 active:shadow-none transition-all min-h-[90px]">
+                    <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>Pilihan A
+                </button>
+                <button id="btn-1" onclick="checkAnswer(1)" class="quiz-btn group relative overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-5 md:p-6 rounded-2xl flex items-center justify-center text-lg md:text-2xl font-bold shadow-[0_8px_0_0_#3730a3,0_10px_15px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:shadow-[0_10px_0_0_#3730a3,0_15px_20px_rgba(79,70,229,0.4)] active:translate-y-2 active:shadow-none transition-all min-h-[90px]">
+                    <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>Pilihan B
+                </button>
+                <button id="btn-2" onclick="checkAnswer(2)" class="quiz-btn group relative overflow-hidden bg-gradient-to-br from-amber-400 to-orange-500 text-gray-900 p-5 md:p-6 rounded-2xl flex items-center justify-center text-lg md:text-2xl font-bold shadow-[0_8px_0_0_#b45309,0_10px_15px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:shadow-[0_10px_0_0_#b45309,0_15px_20px_rgba(245,158,11,0.4)] active:translate-y-2 active:shadow-none transition-all min-h-[90px]">
+                    <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>Pilihan C
+                </button>
+                <button id="btn-3" onclick="checkAnswer(3)" class="quiz-btn group relative overflow-hidden bg-gradient-to-br from-emerald-400 to-teal-600 text-white p-5 md:p-6 rounded-2xl flex items-center justify-center text-lg md:text-2xl font-bold shadow-[0_8px_0_0_#0f766e,0_10px_15px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:shadow-[0_10px_0_0_#0f766e,0_15px_20px_rgba(16,185,129,0.4)] active:translate-y-2 active:shadow-none transition-all min-h-[90px]">
+                    <span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>Pilihan D
+                </button>
             </div>
             
-            <div class="mt-8 md:mt-10 text-center hidden" id="next-btn-container">
-                <button onclick="nextQuestion()" class="bg-pink-500 text-white px-6 py-3 md:px-8 md:py-4 w-full md:w-auto text-lg md:text-xl rounded-xl font-bold shadow-[0_6px_0_0_#be185d] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#be185d] transition-all">SOAL BERIKUTNYA &rarr;</button>
+            <div class="mt-10 text-center hidden" id="next-btn-container">
+                <button onclick="nextQuestion()" class="group relative bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-4 w-full md:w-auto text-xl rounded-2xl font-black shadow-[0_8px_0_0_#86198f] hover:-translate-y-1 hover:shadow-[0_10px_0_0_#86198f,0_0_20px_rgba(217,70,239,0.5)] active:translate-y-2 active:shadow-none transition-all">
+                    <span class="absolute inset-0 w-full h-full rounded-2xl bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
+                    <span id="next-btn-text">SOAL BERIKUTNYA &rarr;</span>
+                </button>
             </div>
         </div>
 
-        <div class="w-full max-w-2xl bg-white p-8 md:p-12 rounded-2xl shadow-2xl text-center hidden border-t-8 border-blue-600" id="result-area">
-            <div class="text-6xl mb-4">🏆</div>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Kuis Selesai!</h2>
-            <p class="text-gray-600 mb-8">Kerja bagus! Berikut adalah total poin yang berhasil kamu kumpulkan:</p>
+        <div class="w-full max-w-2xl glass-panel p-10 md:p-14 rounded-[3rem] text-center hidden border-t-8 border-yellow-400 shadow-[0_0_50px_rgba(250,204,21,0.2)]" id="result-area">
+            <div class="text-7xl md:text-9xl mb-6 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)] animate-bounce">🏆</div>
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-2">Luar Biasa!</h2>
+            <p class="text-gray-300 mb-10 text-lg">Kamu telah menyelesaikan tantangan ini. Ini adalah skormu:</p>
             
-            <div class="bg-blue-50 border-4 border-blue-200 rounded-xl p-6 mb-8 inline-block min-w-[250px]">
-                <span class="block text-gray-500 font-bold mb-2">TOTAL SKOR</span>
-                <span id="final-score" class="text-5xl md:text-6xl font-black text-blue-600">0</span>
+            <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 mb-10 inline-block min-w-[280px] shadow-inner">
+                <span class="block text-pink-300 font-bold mb-2 tracking-widest text-sm">TOTAL SKOR</span>
+                <span id="final-score" class="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 to-yellow-500 drop-shadow-md">0</span>
             </div>
 
             <div class="flex flex-col md:flex-row justify-center gap-4">
-                <button onclick="restartQuiz()" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold shadow-md hover:bg-blue-700 transition-all w-full md:w-auto text-lg">🔁 Ulangi Kuis</button>
-                <a href="index.html" class="bg-gray-200 text-gray-800 px-8 py-4 rounded-xl font-bold shadow-md hover:bg-gray-300 transition-all w-full md:w-auto text-lg">Kembali ke Materi</a>
+                <button onclick="restartQuiz()" class="bg-gradient-to-b from-blue-500 to-indigo-600 text-white px-8 py-4 rounded-2xl font-bold shadow-[0_6px_0_0_#3730a3] hover:-translate-y-1 active:translate-y-2 active:shadow-none transition-all w-full md:w-auto text-lg">🔁 Main Lagi</button>
+                <a href="materi.html" class="bg-white/10 text-white border border-white/30 px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all w-full md:w-auto text-lg">Kembali ke Materi</a>
             </div>
         </div>
 
@@ -117,12 +160,17 @@
         function showToast(msg, colorClass) {
             const toast = document.getElementById("toast");
             toast.innerHTML = msg;
-            toast.className = `show shadow-xl text-white text-sm md:text-lg ${colorClass === 'green' ? 'bg-green-500' : colorClass === 'red' ? 'bg-red-500' : 'bg-gray-800'}`;
+            // Estetika toast
+            if(colorClass === 'green') {
+                toast.className = `show bg-gradient-to-r from-emerald-500 to-teal-600 text-white border-2 border-emerald-300`;
+            } else {
+                toast.className = `show bg-gradient-to-r from-rose-500 to-red-600 text-white border-2 border-rose-300`;
+            }
             setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2000);
         }
 
         // ==========================================
-        // ⬇️ AREA PENGATURAN SOAL KUIS ⬇️
+        // DATA KUIS
         // ==========================================
         const quizData = [
             {
@@ -141,24 +189,22 @@
                 correctIndex: 0
             }
         ];
-        // ==========================================
 
         let currentQuestionIndex = 0;
         let score = 0;
         let isAnswered = false;
         
-        // Variabel Timer
         let timerInterval;
-        const TIME_LIMIT = 15; // Waktu per soal dalam detik
+        const TIME_LIMIT = 15;
         let timeLeft = TIME_LIMIT;
 
-        // Elemen DOM
         const questionText = document.getElementById("question-text");
         const currentNumDisplay = document.getElementById("current-question-num");
         const totalNumDisplay = document.getElementById("total-question-num");
         const scoreDisplay = document.getElementById("score");
         const progressBar = document.getElementById("progress-bar");
         const nextBtnContainer = document.getElementById("next-btn-container");
+        const nextBtnText = document.getElementById("next-btn-text");
         const timerDisplay = document.getElementById("timer-display");
         const timerBox = document.getElementById("timer-box");
         const buttons = [
@@ -168,19 +214,16 @@
             document.getElementById("btn-3")
         ];
 
-        // Set total soal di awal
         document.addEventListener("DOMContentLoaded", () => {
             totalNumDisplay.innerText = quizData.length;
         });
 
-        // Fungsi Memulai Kuis dari Layar Awal
         function startQuiz() {
             document.getElementById("start-area").classList.add("hidden");
             document.getElementById("quiz-area").classList.remove("hidden");
             loadQuestion();
         }
 
-        // Fungsi Memuat Pertanyaan Baru
         function loadQuestion() {
             isAnswered = false;
             nextBtnContainer.classList.add("hidden");
@@ -194,37 +237,32 @@
             progressBar.style.width = progressPercent + "%";
 
             buttons.forEach((btn, index) => {
-                btn.innerText = currentQuiz.options[index]; 
-                btn.classList.remove('opacity-50', 'pointer-events-none'); 
-                const extraIcons = btn.querySelectorAll('div');
-                extraIcons.forEach(icon => icon.remove());
+                // Pertahankan desain HTML asli tombol
+                const innerHTMLBtn = `<span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>${currentQuiz.options[index]}`;
+                btn.innerHTML = innerHTMLBtn;
+                
+                btn.classList.remove('opacity-40', 'scale-95', 'pointer-events-none', 'grayscale'); 
+                btn.classList.add('hover:-translate-y-1', 'active:translate-y-2'); // Kembalikan animasi
             });
 
-            // Mulai Timer
             startTimer();
         }
 
-        // Fungsi Timer
         function startTimer() {
-            clearInterval(timerInterval); // Bersihkan timer lama jika ada
+            clearInterval(timerInterval);
             timeLeft = TIME_LIMIT;
             timerDisplay.innerText = timeLeft;
             
-            // Kembalikan desain box timer ke warna normal (Indigo)
-            timerBox.classList.remove('bg-red-600', 'animate-pulse-fast');
-            timerBox.classList.add('bg-indigo-600/80');
+            timerBox.className = "bg-gradient-to-b from-indigo-500 to-purple-600 px-6 py-2 rounded-full font-black border border-white/30 text-xl md:text-2xl shadow-[0_0_20px_rgba(99,102,241,0.5)] transition-all duration-300 transform";
 
             timerInterval = setInterval(() => {
                 timeLeft--;
                 timerDisplay.innerText = timeLeft;
 
-                // Jika waktu tersisa 5 detik atau kurang, ubah warna jadi merah & berkedip
                 if (timeLeft <= 5 && timeLeft > 0) {
-                    timerBox.classList.remove('bg-indigo-600/80');
-                    timerBox.classList.add('bg-red-600', 'animate-pulse-fast');
+                    timerBox.className = "bg-gradient-to-b from-rose-500 to-red-600 px-6 py-2 rounded-full font-black border border-white/30 text-xl md:text-2xl shadow-[0_0_30px_rgba(225,29,72,0.8)] animate-pulse-fast text-white";
                 }
 
-                // Jika waktu habis
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
                     handleTimeOut();
@@ -232,81 +270,82 @@
             }, 1000);
         }
 
-        // Fungsi yang berjalan ketika waktu habis
         function handleTimeOut() {
             if (isAnswered) return;
             isAnswered = true;
             
-            timerBox.classList.remove('animate-pulse-fast'); // Matikan kedip merah
+            timerBox.classList.remove('animate-pulse-fast');
             showToast('⏰ WAKTU HABIS!', 'red');
 
             const correctIndex = quizData[currentQuestionIndex].correctIndex;
 
-            // Matikan semua tombol
             buttons.forEach(btn => {
-                btn.classList.add('opacity-50', 'pointer-events-none');
+                btn.classList.add('opacity-40', 'scale-95', 'pointer-events-none', 'grayscale');
+                btn.classList.remove('hover:-translate-y-1', 'active:translate-y-2');
             });
 
-            // Langsung tunjukkan jawaban yang benar
             const correctBtn = buttons[correctIndex];
-            correctBtn.classList.remove('opacity-50');
-            correctBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-white/30 rounded-xl border-4 border-green-400"><span class="text-4xl md:text-6xl animate-pulse">✅</span></div>';
+            correctBtn.classList.remove('opacity-40', 'grayscale', 'scale-95');
+            correctBtn.classList.add('border-4', 'border-white');
+            correctBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-white/20 rounded-2xl"><span class="text-5xl md:text-7xl animate-pulse drop-shadow-lg">✅</span></div>';
 
             showNextButton();
         }
 
-        // Fungsi Memeriksa Jawaban Pengguna
         function checkAnswer(selectedIndex) {
             if (isAnswered) return;
             isAnswered = true;
             
-            clearInterval(timerInterval); // Hentikan hitung mundur timer
-            timerBox.classList.remove('animate-pulse-fast'); // Matikan efek panik jika ada
+            clearInterval(timerInterval);
+            timerBox.classList.remove('animate-pulse-fast');
 
             const correctIndex = quizData[currentQuestionIndex].correctIndex;
 
-            buttons.forEach(btn => btn.classList.add('opacity-50', 'pointer-events-none'));
+            buttons.forEach(btn => {
+                btn.classList.add('opacity-40', 'scale-95', 'pointer-events-none', 'grayscale');
+                btn.classList.remove('hover:-translate-y-1', 'active:translate-y-2');
+            });
 
             const selectedBtn = buttons[selectedIndex];
-            selectedBtn.classList.remove('opacity-50');
+            selectedBtn.classList.remove('opacity-40', 'grayscale', 'scale-95');
 
             if (selectedIndex === correctIndex) {
-                // Skor ditambahkan bonus jika menjawab cepat! (Opsional)
-                // Misalnya: Skor dasar 600 + (sisa detik * 10)
                 const timeBonus = timeLeft * 10;
                 const pointsEarned = 600 + timeBonus;
                 
                 score += pointsEarned;
+                // Efek animasi angka
+                scoreDisplay.parentElement.classList.add('animate-bounce');
+                setTimeout(() => scoreDisplay.parentElement.classList.remove('animate-bounce'), 500);
                 scoreDisplay.innerText = score;
-                showToast(`🔥 BENAR! +${pointsEarned} Poin`, 'green');
-                selectedBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-xl"><span class="text-4xl md:text-6xl">✅</span></div>';
+
+                showToast(`🔥 BENAR! +${pointsEarned}`, 'green');
+                selectedBtn.classList.add('border-4', 'border-white', 'shadow-[0_0_30px_rgba(255,255,255,0.5)]');
+                selectedBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-white/20 rounded-2xl"><span class="text-5xl md:text-7xl drop-shadow-lg">✅</span></div>';
             } else {
                 showToast('❌ SALAH!', 'red');
-                selectedBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-black/40 rounded-xl"><span class="text-4xl md:text-6xl">❌</span></div>';
+                selectedBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-black/60 rounded-2xl"><span class="text-5xl md:text-7xl drop-shadow-lg">❌</span></div>';
                 
                 const correctBtn = buttons[correctIndex];
-                correctBtn.classList.remove('opacity-50');
-                correctBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-white/30 rounded-xl border-4 border-green-400"><span class="text-4xl md:text-6xl animate-pulse">✅</span></div>';
+                correctBtn.classList.remove('opacity-40', 'grayscale', 'scale-95');
+                correctBtn.classList.add('border-4', 'border-white');
+                correctBtn.innerHTML += '<div class="absolute inset-0 flex items-center justify-center bg-white/20 rounded-2xl"><span class="text-5xl md:text-7xl animate-pulse drop-shadow-lg">✅</span></div>';
             }
 
             showNextButton();
         }
 
-        // Menampilkan tombol "Berikutnya" atau "Lihat Hasil"
         function showNextButton() {
-            const nextBtn = nextBtnContainer.querySelector('button');
             if (currentQuestionIndex === quizData.length - 1) {
-                nextBtn.innerText = "LIHAT HASIL AKHIR 🏆";
+                nextBtnText.innerText = "LIHAT HASIL AKHIR 🏆";
             } else {
-                nextBtn.innerHTML = "SOAL BERIKUTNYA &rarr;";
+                nextBtnText.innerHTML = "SOAL BERIKUTNYA &rarr;";
             }
             nextBtnContainer.classList.remove('hidden');
         }
 
-        // Fungsi Melompat ke Pertanyaan Selanjutnya
         function nextQuestion() {
             currentQuestionIndex++;
-
             if (currentQuestionIndex < quizData.length) {
                 loadQuestion();
             } else {
@@ -314,7 +353,6 @@
             }
         }
 
-        // Fungsi Menampilkan Hasil
         function showResults() {
             clearInterval(timerInterval);
             document.getElementById("quiz-area").classList.add("hidden");
@@ -322,7 +360,6 @@
             document.getElementById("final-score").innerText = score;
         }
 
-        // Fungsi Memulai Ulang Kuis setelah selesai
         function restartQuiz() {
             currentQuestionIndex = 0;
             score = 0;
@@ -331,7 +368,7 @@
             document.getElementById("result-area").classList.add("hidden");
             document.getElementById("quiz-area").classList.remove("hidden");
             
-            loadQuestion(); // Langsung mulai soal tanpa ke Start Screen lagi
+            loadQuestion(); 
         }
     </script>
 </body>
